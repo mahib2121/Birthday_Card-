@@ -1,0 +1,143 @@
+@layer base {
+  @keyframes typing {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      border-color: transparent;
+    }
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+}
+
+@layer components {
+  /* Main page wrapper */
+  .birthday-bg {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 1.5rem;
+    background: linear-gradient(
+      135deg,
+      oklch(0.95 0.05 0),
+      oklch(0.82 0.12 355)
+    );
+    font-family: var(--sans);
+  }
+
+  /* Glassmorphism card */
+  .glass-card {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 42rem;
+    border-radius: 25px;
+    border: 1px solid transparent;
+    padding: 2rem;
+    text-align: center;
+    border-color: rgb(255 255 255 / 0.3);
+    background: rgb(255 255 255 / 0.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+  }
+
+  /* Animated title */
+  .typing-text {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    border-right: 3px solid white;
+    width: 0;
+    animation:
+      typing 4s steps(30, end) forwards,
+      blink 0.8s step-end infinite;
+  }
+
+  @media (min-width: 640px) {
+    .typing-text {
+      font-size: 2.25rem;
+    }
+  }
+
+  /* Celebrate button */
+  .birthday-button {
+    margin-top: 1.75rem;
+    border-radius: 9999px;
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    color: #fff;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    transition: all 300ms;
+    background-color: oklch(0.67 0.23 15);
+  }
+
+  .birthday-button:hover {
+    transform: scale(1.05);
+    background-color: oklch(0.6 0.22 15);
+  }
+
+  /* Sister image */
+  .birthday-avatar {
+    height: 220px;
+    width: 220px;
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 6px solid white;
+    box-shadow: 0 5px 20px rgb(0 0 0 / 0.3);
+  }
+
+  /* Floating hearts */
+  .floating-heart {
+    position: absolute;
+    bottom: -40px;
+    pointer-events: none;
+    color: rgb(255 255 255 / 0.8);
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@layer utilities {
+  .birthday-message {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: #fff;
+  }
+
+  .birthday-message p {
+    line-height: 1.625;
+  }
+
+  .birthday-signature {
+    font-style: italic;
+  }
+}
